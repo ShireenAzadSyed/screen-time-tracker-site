@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://shireenazadsyed.github.io/screen-time-tracker-site/sitemap.xml

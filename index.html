@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Screen Time Tracker — YouTube &amp; Web Analytics Chrome Extension</title>
+  <meta name="description" content="Free, privacy-first Chrome extension to track daily screen time across all websites &amp; YouTube. Separate YouTube Shorts vs regular videos, measure productive vs wasteful habits, and keep all data on-device." />
+  <meta name="keywords" content="screen time tracker, chrome extension, youtube watch time tracker, youtube shorts tracker, website time tracker, browser usage analytics, productivity tracker, digital wellbeing" />
+  <link rel="canonical" href="https://shireenazadsyed.github.io/screen-time-tracker-site/" />
+  <link rel="icon" type="image/png" href="icons/icon48.png" />
+  <link rel="apple-touch-icon" href="icons/icon128.png" />
+
+  <!-- Open Graph / Social -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Screen Time Tracker — YouTube &amp; Web Analytics" />
+  <meta property="og:description" content="Track daily screen time across all websites &amp; YouTube. Analyze web usage, Shorts vs videos, and productive vs wasteful habits — 100% private." />
+  <meta property="og:url" content="https://shireenazadsyed.github.io/screen-time-tracker-site/" />
+  <meta property="og:image" content="https://shireenazadsyed.github.io/screen-time-tracker-site/screenshots/01-overview-1280x800.png" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Screen Time Tracker — YouTube &amp; Web Analytics Chrome Extension" />
+  <meta name="twitter:description" content="Privacy-first website time tracker &amp; YouTube watch time analytics for Chrome." />
+  <meta name="twitter:image" content="https://shireenazadsyed.github.io/screen-time-tracker-site/screenshots/01-overview-1280x800.png" />
+
+  <!-- Structured Data for Google Search Rich Results -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Screen Time Tracker — YouTube & Web Analytics",
+    "operatingSystem": "Windows, macOS, Linux, ChromeOS",
+    "applicationCategory": "BrowserApplication",
+    "applicationSubCategory": "Productivity",
+    "softwareVersion": "2.0.1",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "url": "https://chromewebstore.google.com/detail/opljgbceebidabdfjecdoekdblahinil",
+    "downloadUrl": "https://chromewebstore.google.com/detail/opljgbceebidabdfjecdoekdblahinil",
+    "image": "https://shireenazadsyed.github.io/screen-time-tracker-site/icons/icon128.png",
+    "screenshot": "https://shireenazadsyed.github.io/screen-time-tracker-site/screenshots/01-overview-1280x800.png",
+    "description": "Track daily screen time across all websites & YouTube. Analyze web usage, shorts vs videos, and productive vs wasteful habits with 100% local storage."
+  }
+  </script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "How does Screen Time Tracker track YouTube Shorts vs regular videos?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Screen Time Tracker detects YouTube watch pages, Shorts, live streams, and embedded videos separately, tracking watch time, channels, and content categories without any external servers."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Is my browsing history sent to any server?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. By default, all screen time logs, YouTube watch history, and classifications stay 100% local in your browser storage. Optional Gemini AI categorization only runs if you explicitly enable it and provide your own API key."
+        }
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    :root {
+      --bg: #0b1020;
+      --surface: #131b31;
+      --surface-2: #1b2542;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --primary: #6366f1;
+      --primary-hover: #4f46e5;
+      --green: #10b981;
+      --border: rgba(148, 163, 184, 0.16);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Plus Jakarta Sans", sans-serif;
+      background: radial-gradient(circle at top, #1e1b4b 0%, var(--bg) 55%);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    .container { max-width: 1080px; margin: 0 auto; padding: 32px 20px 64px; }
+    header {
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 16px; margin-bottom: 56px;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--text); }
+    .brand img { width: 38px; height: 38px; border-radius: 10px; }
+    .brand span { font-weight: 800; font-size: 1.1rem; }
+    .nav-links { display: flex; gap: 20px; align-items: center; }
+    .nav-links a { color: var(--muted); text-decoration: none; font-size: 0.95rem; font-weight: 500; }
+    .nav-links a:hover { color: var(--text); }
+    .hero { text-align: center; max-width: 780px; margin: 0 auto 56px; }
+    .pill {
+      display: inline-block; padding: 6px 14px; border-radius: 999px;
+      background: rgba(99, 102, 241, 0.16); border: 1px solid rgba(99, 102, 241, 0.35);
+      color: #c7d2fe; font-size: 0.85rem; font-weight: 600; margin-bottom: 18px;
+    }
+    h1 {
+      font-size: clamp(2rem, 4.5vw, 3.2rem); line-height: 1.15;
+      font-weight: 800; letter-spacing: -0.02em; margin-bottom: 18px;
+    }
+    .hero p { font-size: 1.12rem; color: var(--muted); margin-bottom: 28px; }
+    .cta-row { display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px; padding: 14px 26px;
+      border-radius: 12px; font-weight: 700; text-decoration: none; font-size: 1rem;
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-primary { background: var(--primary); color: #fff; box-shadow: 0 8px 24px rgba(99,102,241,0.35); }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-secondary { background: var(--surface); color: var(--text); border: 1px solid var(--border); }
+    .hero-shot {
+      margin: 40px auto 0; border-radius: 16px; overflow: hidden;
+      border: 1px solid var(--border); box-shadow: 0 24px 60px rgba(0,0,0,0.5);
+    }
+    .hero-shot img { width: 100%; display: block; }
+    section { margin-top: 64px; }
+    h2 { font-size: 1.75rem; font-weight: 800; margin-bottom: 24px; text-align: center; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px; }
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 14px; padding: 22px;
+    }
+    .card h3 { font-size: 1.08rem; margin-bottom: 8px; }
+    .card p { color: var(--muted); font-size: 0.94rem; }
+    .shots-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
+    .shot-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 14px; overflow: hidden;
+    }
+    .shot-card img { width: 100%; display: block; }
+    .shot-card figcaption { padding: 12px 16px; font-size: 0.92rem; color: var(--muted); }
+    .faq { max-width: 760px; margin: 0 auto; display: grid; gap: 14px; }
+    footer {
+      margin-top: 72px; padding-top: 24px; border-top: 1px solid var(--border);
+      display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+      color: var(--muted); font-size: 0.9rem;
+    }
+    footer a { color: var(--muted); text-decoration: none; }
+    footer a:hover { color: var(--text); }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <a class="brand" href="./">
+        <img src="icons/icon128.png" alt="Screen Time Tracker icon" />
+        <span>Screen Time Tracker</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#features">Features</a>
+        <a href="#screenshots">Screenshots</a>
+        <a href="#faq">FAQ</a>
+        <a href="PRIVACY_POLICY.md">Privacy</a>
+      </nav>
+    </header>
+
+    <main>
+      <div class="hero">
+        <span class="pill">Chrome Extension · Manifest V3 · 100% Local Privacy</span>
+        <h1>Understand Your Daily Screen Time Across YouTube &amp; the Web</h1>
+        <p>
+          Measure active time on every website, separate YouTube Shorts from regular videos, and see how much of your day is Productive, Neutral, or Wasteful — with zero tracking servers.
+        </p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="https://chromewebstore.google.com/detail/opljgbceebidabdfjecdoekdblahinil" target="_blank" rel="noopener">
+            Add to Chrome — It’s Free
+          </a>
+          <a class="btn btn-secondary" href="#features">
+            Explore Features
+          </a>
+        </div>
+        <div class="hero-shot">
+          <img src="screenshots/01-overview-1280x800.png" alt="Screen Time Tracker Overview Dashboard showing productivity score and top websites" />
+        </div>
+      </div>
+
+      <section id="features">
+        <h2>Everything You Need to Master Your Digital Time</h2>
+        <div class="grid">
+          <article class="card">
+            <h3>🌐 Universal Website Time Tracker</h3>
+            <p>Counts active time on any website only while the tab is visible and focused — idle or sleeping tabs never inflate your stats.</p>
+          </article>
+          <article class="card">
+            <h3>▶ YouTube Videos vs Shorts</h3>
+            <p>Tracks regular videos, YouTube Shorts, channels, playback speed, and content categories separately so you see where watch time goes.</p>
+          </article>
+          <article class="card">
+            <h3>🧠 Smart Content Classification</h3>
+            <p>Automatically classifies pages as Productive, Neutral, or Wasteful using on-device heuristics, plus optional Gemini AI classification.</p>
+          </article>
+          <article class="card">
+            <h3>🔒 Private &amp; On-Device</h3>
+            <p>No accounts, no developer servers, no third-party analytics. Export your complete history to JSON or clear everything in one click.</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="screenshots">
+        <h2>Analytics Built for Clarity</h2>
+        <div class="shots-grid">
+          <figure class="shot-card">
+            <img src="screenshots/02-youtube-1280x800.png" alt="YouTube Analytics tab with hourly watch time, top channels, and video history" />
+            <figcaption>YouTube Analytics: Hourly patterns, channels, categories, and Shorts vs Videos.</figcaption>
+          </figure>
+          <figure class="shot-card">
+            <img src="screenshots/03-web-usage-1280x800.png" alt="Web Usage tab showing productive vs wasteful browsing breakdown" />
+            <figcaption>Web Usage: Domain-by-domain breakdown with automatic productivity labels.</figcaption>
+          </figure>
+          <figure class="shot-card">
+            <img src="screenshots/04-popup-1280x800.png" alt="Live toolbar popup showing today's total screen time" />
+            <figcaption>Toolbar Popup: Instant daily summary of utilized vs wasted minutes.</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section id="faq">
+        <h2>Frequently Asked Questions</h2>
+        <div class="faq">
+          <article class="card">
+            <h3>How does it track YouTube Shorts vs regular videos?</h3>
+            <p>It detects YouTube watch pages, Shorts, live streams, and embedded videos separately, recording watch duration, channel names, and video categories.</p>
+          </article>
+          <article class="card">
+            <h3>Is my browsing data shared anywhere?</h3>
+            <p>No. Everything is stored locally in Chrome storage by default. Optional Gemini AI categorization only runs if you explicitly turn it on with your own API key.</p>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <span>Screen Time Tracker · Built for Chrome</span>
+      <div>
+        <a href="https://chromewebstore.google.com/detail/opljgbceebidabdfjecdoekdblahinil" target="_blank" rel="noopener">Chrome Web Store</a> &middot;
+        <a href="PRIVACY_POLICY.md">Privacy Policy</a>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>
